@@ -430,8 +430,8 @@ class PoseNetQuatBoneLen(nn.Module):
         q_bt = normalize(q_bt)
 
         # bone lengths (use first frame feature in each sequence)
-        feat_b0 = feat_bt.view(B, T, 2048)[:, 0, :]  # (B,2048)
-        bone_lengths_b = F.softplus(self.head_len(feat_b0)) + 1e-6  # (B,E)
+        feat_b = feat_bt.view(B, T, 2048).mean(dim=1)  # (B,2048)　80枚平均
+        bone_lengths_b = F.softplus(self.head_len(feat_b)) + 1e-6  # (B,E)
         return q_bt, bone_lengths_b
 
 
